@@ -39,7 +39,7 @@ Core의 `/.well-known/nexia-developer-platform` 공개 응답은 다음 형태�
 }
 ```
 
-타입 `DeveloperManifest`, `ValidationResult`, `DeveloperDiscovery`를 제공합니다. Discovery의 manifest_validation은 서버의 검증 기능을 뜻하며 이 패키지의 로컬 검증기와 별개입니다. Discovery에는 비밀이나 사용자·테넌트 데이터를 넣지 않습니다.
+타입 `DeveloperManifest`, `ValidationResult`, `DeveloperDiscovery`를 제공합니다. Discovery의 `manifest_validation`은 공개 매니페스트 검증 API의 제공 여부를 뜻합니다. 로컬 검증에는 이 패키지의 `validateManifest`를 사용합니다. Discovery에는 비밀이나 사용자·테넌트 데이터를 넣지 않습니다.
 
 ## 로컬 연결과 검증
 
@@ -51,6 +51,8 @@ Core의 `/.well-known/nexia-developer-platform` 공개 응답은 다음 형태�
 idempotency `request_id`. Core determines the version, commit and source.
 `repository_submissions` is an optional discovery capability for older servers.
 `RepositoryResponse` and `SubmissionResponse` describe repository connection,
-submission status and permitted retries. No GitHub credential or local source
-bytes belong in these requests. Deploy the corresponding Core and adopt this
+submission status and retry information. Use `retry_ready` to check whether a
+retry can run now and `retry_blocked_reason` or `failure_detail` to explain a
+blocked attempt. A submit response may include `submission_reused`.
+GitHub credentials and local source bytes are outside the request contract. Deploy the corresponding Core and adopt this
 protocol change before releasing a client that imports these new types.
