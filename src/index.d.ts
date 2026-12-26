@@ -46,7 +46,7 @@ export interface GithubSubmission {
   failure_detail?: {
     phase: string | null;
     code: string | null;
-    action: 'await_reconciliation' | 'retry_existing' | 'wait' | 'inspect_checks' | 'check_repository_access' | 'contact_support';
+    action: 'await_reconciliation' | 'retry_existing' | 'wait' | 'inspect_checks' | 'check_repository_access' | 'reduce_source' | 'contact_support';
     stage?: 'source' | 'images' | 'inventory' | 'build' | 'export';
     diagnostic?: string;
     exit_code?: number;
